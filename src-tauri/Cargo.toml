@@ -1,0 +1,30 @@
+[package]
+name = "bettrouter-desktop"
+version = "0.1.0"
+description = "BettRouter desktop application"
+authors = ["BettRouter contributors"]
+edition = "2021"
+
+[lib]
+name = "bettrouter_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+keyring = "3"
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+json5 = "0.4"
+toml_edit = "0.22"
+serde_yaml = "0.9"
+uuid = { version = "1", features = ["v4"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Storage_FileSystem"] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]

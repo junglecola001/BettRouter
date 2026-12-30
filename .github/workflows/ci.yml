@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Frontend checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run build
+
+  gateway:
+    name: Go gateway checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+          cache-dependency-path: gateway/go.mod
+      - name: Check formatting
+        shell: bash
+        run: test -z "$(gofmt -l gateway)"
+      - run: go vet ./...
+        working-directory: gateway
+      - run: go test ./...
+        working-directory: gateway
+      - run: go build -o bin/bettrouter-gateway ./
+        working-directory: gateway
+
+  desktop-windows-x64:
+    name: Windows x64 desktop build
+    runs-on: windows-latest
+    needs: [frontend, gateway]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - run: npm install --no-audit --no-fund
+      - run: New-Item -ItemType Directory -Force gateway/bin | Out-Null; go build -o gateway/bin/bettrouter-gateway.exe ./gateway
+        shell: pwsh
+      - run: npm run tauri build -- --target x86_64-pc-windows-msvc
+
+  desktop-windows-arm64:
+    name: Windows ARM64 desktop feasibility
+    runs-on: windows-latest
+    needs: [frontend, gateway]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-pc-windows-msvc
+      - run: npm install --no-audit --no-fund
+      - run: New-Item -ItemType Directory -Force gateway/bin | Out-Null; $env:GOOS='windows'; $env:GOARCH='arm64'; go build -o gateway/bin/bettrouter-gateway.exe ./gateway
+        shell: pwsh
+      - run: npm run tauri build -- --target aarch64-pc-windows-msvc

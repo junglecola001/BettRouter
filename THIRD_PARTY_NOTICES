@@ -1,0 +1,103 @@
+BettRouter third-party notices
+==============================
+
+This file records third-party projects considered for reference or reuse. No
+third-party source code is bundled in the repository at this commit.
+
+CC Switch
+---------
+
+Project: farion1231/cc-switch
+Repository: https://github.com/farion1231/cc-switch
+Locked reference commit: 72f771a66f8aedafb08afe6332881ed6c99e96f9
+License: MIT
+Copyright notice in that commit: Copyright (c) 2025 Jason Young
+
+Relevant reference areas:
+
+- `src/components/shell/` — application shell, sidebar and page header.
+- `src/components/providers/` — provider cards, lists, forms and mode panels.
+- `src/components/settings/` — settings navigation and settings controls.
+- `src/components/usage/` and `src/components/quota/` — usage and quota views.
+- `src/index.css` — design tokens, density variables, focus rules and layout
+  conventions.
+- `src-tauri/src/database/` — SQLite schema, migration and backup patterns.
+- `src-tauri/src/proxy/` and `src-tauri/src/commands/proxy.rs` — local proxy
+  lifecycle and command-boundary reference.
+
+No files from these paths have been copied or adapted yet. If code is copied
+or materially adapted, the exact source path, commit, local changes and this
+notice must be recorded in the relevant file and in this document.
+
+MIT License text for the locked reference:
+
+Copyright (c) 2025 Jason Young
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Magpie
+------
+
+Project: yetone/magpie
+Repository: https://github.com/yetone/magpie
+Locked reference commit: 74cf6e77920ae8830dfd1eb01d990ccf852ec7c6
+License: MIT
+Copyright notice in that commit: Copyright (c) 2026 yetone
+
+Relevant reference areas:
+
+- `internal/gateway/` — local gateway, protocol handling and request traces.
+- `internal/provider/` — provider/catalog abstractions and routing groups.
+- `internal/agent/` — agent discovery and configuration wiring.
+- `internal/usage/` — request and usage accounting.
+- `docs/subsystems/gateway-routing.md` — routing and fallback concepts.
+- `docs/subsystems/gui-shell.md` — desktop shell and gateway lifecycle concepts.
+
+BettRouter explicitly excludes Magpie's `smart` strategy and Intent Routing.
+Magpie's subscription, account, plugin, MCP, Skills and Prompts features are
+not automatically included by this notice or by the reference review.
+
+MIT License text for the locked reference:
+
+Copyright (c) 2026 yetone
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Dependency and asset licensing
+------------------------------
+
+The MIT license of either project does not cover its dependencies, fonts,
+icons, images or other third-party assets. Any dependency or asset introduced
+later must be added to a generated dependency/license inventory before release.
