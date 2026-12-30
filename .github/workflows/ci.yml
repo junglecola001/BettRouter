@@ -61,7 +61,19 @@ jobs:
       - run: New-Item -ItemType Directory -Force bin | Out-Null; go build -o bin/bettrouter-gateway.exe .
         shell: pwsh
         working-directory: gateway
-      - run: npm run tauri build -- --target x86_64-pc-windows-msvc
+      - name: Build Tauri installer
+        shell: pwsh
+        run: |
+          $log = Join-Path $env:RUNNER_TEMP "bettrouter-tauri-build.log"
+          & npm run tauri build -- --target x86_64-pc-windows-msvc 2>&1 | Tee-Object -FilePath $log
+          $exitCode = $LASTEXITCODE
+          if ($exitCode -ne 0) {
+            Get-Content $log -Tail 160 | ForEach-Object {
+              Add-Content $env:GITHUB_STEP_SUMMARY $_
+              Write-Output "::error::$($_)"
+            }
+            exit $exitCode
+          }
 
   desktop-windows-arm64:
     name: Windows ARM64 desktop feasibility
@@ -83,4 +95,16 @@ jobs:
       - run: New-Item -ItemType Directory -Force bin | Out-Null; $env:GOOS='windows'; $env:GOARCH='arm64'; go build -o bin/bettrouter-gateway.exe .
         shell: pwsh
         working-directory: gateway
-      - run: npm run tauri build -- --target aarch64-pc-windows-msvc
+      - name: Build Tauri installer
+        shell: pwsh
+        run: |
+          $log = Join-Path $env:RUNNER_TEMP "bettrouter-tauri-build.log"
+          & npm run tauri build -- --target aarch64-pc-windows-msvc 2>&1 | Tee-Object -FilePath $log
+          $exitCode = $LASTEXITCODE
+          if ($exitCode -ne 0) {
+            Get-Content $log -Tail 160 | ForEach-Object {
+              Add-Content $env:GITHUB_STEP_SUMMARY $_
+              Write-Output "::error::$($_)"
+            }
+            exit $exitCode
+          }
