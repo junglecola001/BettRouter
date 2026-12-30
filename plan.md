@@ -151,7 +151,7 @@ BettRouter 是一个面向多种 AI 编程工具的开源桌面管理器，目�
 1. **路由排除边界**：是否保留 `order` / `rotate` / `usage` / `pace`、自动故障转移、协议转换及路由组？本稿仍暂按保留非智能策略和基础网关规划。
 2. **MVP 网关范围**：本稿纳入基础本地网关；若你期望 MVP 只做 Provider/Agent 配置管理，请说明。
 3. **UI 验收基线**：以哪个 CC Switch 版本/commit 作为首发 UI 对照基线？阶段 0 会在仓库复核时锁定。
-4. **GitHub 仓库归属**：目标仓库名为 `BettRouter`；具体 GitHub owner/组织及是否已存在，待连接 GitHub 后确认。
+4. **Windows x86 架构**：这里暂按 x64（x86-64/AMD64）理解。你说的 x86 是否也要求 32 位 Windows（IA-32）？
 
 ## 9. 参考来源
 
@@ -166,6 +166,6 @@ BettRouter 是一个面向多种 AI 编程工具的开源桌面管理器，目�
 
 ## 10. 仓库与协作约定
 
-- 目标 GitHub 仓库：`BettRouter`（owner/组织待确认；如不存在则创建）。
-- 工作交付应推送到该 GitHub 仓库；创建仓库或推送前需确认 GitHub 账户连接和目标 owner，且不得覆盖已有远端内容。
+- 目标 GitHub 仓库：<https://github.com/junglecola001/BettRouter>（公开仓库，默认分支 `main`）。
+- 项目计划已推送至该仓库；后续工作继续推送到此远端，不覆盖或丢弃未检查的远端改动。
 - 所有构建、编译和 typecheck 仅在 GitHub Actions 中执行；本机不运行这些任务，也不安装构建工具链。
