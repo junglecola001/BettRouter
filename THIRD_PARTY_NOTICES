@@ -2,7 +2,8 @@ BettRouter third-party notices
 ==============================
 
 This file records third-party projects considered for reference or reuse. No
-third-party source code is bundled in the repository at this commit.
+third-party source code is bundled in the repository at this commit. One
+third-party Windows icon is bundled as recorded below.
 
 CC Switch
 ---------
@@ -28,6 +29,12 @@ Relevant reference areas:
 No files from these paths have been copied or adapted yet. If code is copied
 or materially adapted, the exact source path, commit, local changes and this
 notice must be recorded in the relevant file and in this document.
+
+Bundled asset from this project:
+
+- `src-tauri/icons/icon.ico` — copied unchanged for the initial Windows
+  application icon from the locked commit above. The BettRouter build uses the
+  asset as an application resource; no source code was copied from this path.
 
 MIT License text for the locked reference:
 
