@@ -87,7 +87,7 @@ fn plan_files(
                 "ANTHROPIC_MODEL".to_string(),
                 Value::String(provider.model.clone()),
             );
-            one_json_file(path, config)
+            one_json_file(path, Value::Object(config))
         }
         "codex" => {
             let path = home.join(".codex").join("config.toml");
@@ -125,7 +125,7 @@ fn plan_files(
                 "model".to_string(),
                 Value::String(format!("{MANAGED_PROVIDER_ID}/{}", provider.model)),
             );
-            one_json_file(path, config)
+            one_json_file(path, Value::Object(config))
         }
         "pi" => {
             let models_path = home.join(".pi").join("agent").join("models.json");
@@ -152,8 +152,8 @@ fn plan_files(
                 Value::String(provider.model.clone()),
             );
             two_json_files(
-                (models_path, models),
-                (settings_path, settings),
+                (models_path, Value::Object(models)),
+                (settings_path, Value::Object(settings)),
             )
         }
         "omp" => {
@@ -178,7 +178,10 @@ fn plan_files(
                 serde_yaml::Value::String("default".to_string()),
                 serde_yaml::Value::String(format!("{MANAGED_PROVIDER_ID}/{}", provider.model)),
             );
-            two_yaml_files((models_path, models), (config_path, config))
+            two_yaml_files(
+                (models_path, serde_yaml::Value::Mapping(models)),
+                (config_path, serde_yaml::Value::Mapping(config)),
+            )
         }
         _ => Err(format!("未知 Agent: {agent_id}")),
     }
