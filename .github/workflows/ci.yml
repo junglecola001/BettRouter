@@ -29,6 +29,7 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: '1.23'
+          cache: false
           cache-dependency-path: gateway/go.mod
       - name: Normalize Go formatting
         shell: bash
@@ -52,12 +53,14 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: '1.23'
+          cache: false
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-pc-windows-msvc
       - run: npm install --no-audit --no-fund
-      - run: New-Item -ItemType Directory -Force gateway/bin | Out-Null; go build -o gateway/bin/bettrouter-gateway.exe ./gateway
+      - run: New-Item -ItemType Directory -Force bin | Out-Null; go build -o bin/bettrouter-gateway.exe .
         shell: pwsh
+        working-directory: gateway
       - run: npm run tauri build -- --target x86_64-pc-windows-msvc
 
   desktop-windows-arm64:
@@ -72,10 +75,12 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: '1.23'
+          cache: false
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-pc-windows-msvc
       - run: npm install --no-audit --no-fund
-      - run: New-Item -ItemType Directory -Force gateway/bin | Out-Null; $env:GOOS='windows'; $env:GOARCH='arm64'; go build -o gateway/bin/bettrouter-gateway.exe ./gateway
+      - run: New-Item -ItemType Directory -Force bin | Out-Null; $env:GOOS='windows'; $env:GOARCH='arm64'; go build -o bin/bettrouter-gateway.exe .
         shell: pwsh
+        working-directory: gateway
       - run: npm run tauri build -- --target aarch64-pc-windows-msvc
