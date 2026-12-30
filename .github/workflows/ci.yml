@@ -32,7 +32,7 @@ jobs:
           cache-dependency-path: gateway/go.mod
       - name: Normalize Go formatting
         shell: bash
-        run: gofmt -w gateway
+        run: gofmt -w gateway/*.go
       - run: go vet ./...
         working-directory: gateway
       - run: go test ./...
